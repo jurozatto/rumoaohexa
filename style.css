@@ -1,0 +1,318 @@
+@font-face {
+    font-family: Titulo;
+    src: url(../fontes/BlackOpsOne-Regular.ttf)
+}
+
+@font-face {
+    font-family: Corpo;
+    src: url(../fontes/Montserrat-Bold.ttf);
+}
+
+h1 {
+    font-family: Titulo;
+    font-size: 50px;
+    color: #007532;
+}
+
+p {
+    font-family: Corpo;
+}
+
+body {
+    background-color: #001d7e;
+} 
+
+#container {
+    width: 800px;
+    position: relative;
+    margin: 50px auto;
+    overflow: visible;
+}
+
+#fundo {
+    width: 900px;
+    height: 500px;
+    background-image: url(imgs/campo2.png);
+    border-color: #ffffff;
+    border-style: solid;
+}
+
+#inicio {
+    width: 450px;
+    background-color: #ffffff;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 100px;
+    text-align: center;
+    padding: 10px;
+    border: 3px solid #ffffff;
+    border-radius: 10px;
+    color: #007532;
+}
+
+#inicio p{
+    margin: 2px 0;
+}
+
+#btn {
+    cursor: pointer;
+    margin: 32px;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 10px;
+    background-color: #fdc804;
+    box-shadow: 6px 6px 12px #ffdd60, -6px -6px 12px #ffdd60;
+    display:block;
+    margin: 32px auto;
+    font-family: Corpo;
+    color: #001d7e;
+}
+
+#canarinho {
+    width: 80px;
+    height: 80px;
+    position: absolute;
+    left: 70px;
+    top: 250px;
+    background-image: url(imgs/canarinho.png);
+    background-size: cover;
+}
+
+#argentina {
+    width: 80px;
+    height: 80px;
+    position: absolute;
+    left: 650px;
+    top: 250px;
+    background-image: url(imgs/argentina.png);
+    background-size: cover;
+}
+
+#placar{
+    position: absolute;
+    bottom: 10px;  /* subiu um pouco */
+    left: 18px;
+
+    background: transparent;
+    color: white;
+
+    z-index: 10;
+}
+
+.trofeu{
+    width:60px;
+    height:60px;
+    position:absolute;
+    background-size:cover;
+}
+
+#trofeu58{
+    left:150px;
+    top:100px;
+    background-image:url(imgs/trofeu_58.png);
+}
+
+#trofeu62{
+    left:650px;
+    top:100px;
+    background-image:url(imgs/trofeu_62.png);
+}
+
+#trofeu70{
+    left:400px;
+    top:250px;
+    background-image:url(imgs/trofeu_70.png);
+}
+
+#trofeu94{
+    left:150px;
+    top:340px;
+    background-image:url(imgs/trofeu_94.png);
+}
+
+#trofeu02{
+    left:680px;
+    top:320px;
+    background-image:url(imgs/trofeu_02.png);
+}
+
+.itemTrofeu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    margin: 4px 0;
+
+    color: white;
+}
+@keyframes brilhoTrofueu {
+    0% {
+        filter: drop-shadow(0 0 0px yellow);
+        transform: scale(1);
+    }
+    50% {
+        filter: drop-shadow(0 0 12px yellow);
+        transform: scale(1.3);
+    }
+    100% {
+        filter: drop-shadow(0 0 0px yellow);
+        transform: scale(1);
+    }
+}
+
+.trofeuIcone{
+    width: 30px;
+    height: 30px;
+    margin-right: 5px;
+}
+
+#energia{
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    width: 140px;
+    height: 40px;
+
+    background: #001d7e;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 4px;
+
+    padding: 0;        /* importante */
+    box-sizing: border-box;
+
+    z-index: 10;
+}
+
+@keyframes estrelaPerdendo {
+    0% {
+        filter: drop-shadow(0 0 10px yellow);
+        transform: scale(1.3);
+        opacity: 1;
+    }
+    100% {
+        filter: drop-shadow(0 0 0px yellow);
+        transform: scale(0.6);
+        opacity: 0;
+    }
+}
+
+.estrela{
+    width: 22px;
+    height: 22px;
+
+    background-image: url(imgs/estrela.png);
+    background-size: cover;
+    background-position: center;
+
+    flex-shrink: 0; /* impede deformação no flex */
+}
+
+#placar,
+#energia{
+    display: none;
+}
+
+#placarTitulo{
+    margin-bottom: 5px;
+    font-family: Titulo;
+    color: white;
+}
+
+#energia::before{
+    content: "";
+    position: absolute;
+}
+
+.energiaInner{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+
+    width: 100%;
+    height: 100%;
+}
+
+#popupTrofeu{
+    position: absolute;
+    top: 50%;
+    left: 56%;
+
+    transform: translate(-50%, -50%);
+
+    width: 600px;
+    height: 100px;
+
+    background-image: url(imgs/pop_up.png); /* sua imagem */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    z-index: 99999;
+
+    display: none;
+}
+
+#telaGameOver{
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 906px;
+    height: 506px;
+
+    background: rgba(0, 117, 50, 0.7);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 99999;
+}
+
+.boxGameOver{
+    width: 300px;
+    padding: 20px;
+    background: white;
+    border-radius: 15px;
+    text-align: center;
+    font-family: Titulo;
+}
+
+.boxGameOver h1{
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+#btnReiniciar{
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+    background: #fdc804;
+    font-weight: bold;
+    font-family: Corpo;
+    color: #001d7e;
+
+}
+
+#fundo.inicio {
+    background-image: url(imgs/tela_inicio.png);
+    background-size: cover;
+    background-position: center;
+}
+
+
+#fundo.jogo {
+    background-image: url(imgs/campo_jogo.png);
+    background-size: cover;
+    background-position: center;
+}
